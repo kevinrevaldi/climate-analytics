@@ -1,0 +1,72 @@
+{
+  "dataset": "monthly aggregates from data/climate.db",
+  "features": [
+    "lag1",
+    "lag3",
+    "lag12",
+    "roll3_mean",
+    "month_sin",
+    "month_cos",
+    "city one-hot"
+  ],
+  "targets": {
+    "temp_anomaly": {
+      "target": "temp_anomaly",
+      "rows": 4300,
+      "train_rows": 3440,
+      "test_rows": 860,
+      "split": "chronological 80/20",
+      "test_period": [
+        "2019-09-01",
+        "2026-10-01"
+      ],
+      "results": [
+        {
+          "model": "baseline_seasonal_naive",
+          "mae": 0.528,
+          "rmse": 0.711
+        },
+        {
+          "model": "random_forest",
+          "mae": 0.368,
+          "rmse": 0.485
+        },
+        {
+          "model": "gradient_boosting",
+          "mae": 0.373,
+          "rmse": 0.492
+        }
+      ],
+      "best_model": "random_forest"
+    },
+    "precip_total": {
+      "target": "precip_total",
+      "rows": 4300,
+      "train_rows": 3440,
+      "test_rows": 860,
+      "split": "chronological 80/20",
+      "test_period": [
+        "2019-09-01",
+        "2026-10-01"
+      ],
+      "results": [
+        {
+          "model": "baseline_seasonal_naive",
+          "mae": 98.471,
+          "rmse": 132.136
+        },
+        {
+          "model": "random_forest",
+          "mae": 74.661,
+          "rmse": 100.85
+        },
+        {
+          "model": "gradient_boosting",
+          "mae": 73.723,
+          "rmse": 99.395
+        }
+      ],
+      "best_model": "gradient_boosting"
+    }
+  }
+}
